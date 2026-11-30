@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.38 (2026-11-30)
+
+Two icons, for VibiKanban's board. Only adds: no existing component, token or law changes.
+
+- **Icons**: `clock` and `diamond` (Lucide, like the rest), listed in the README and on the icons page.
+
 ## 1.1.37 (2026-11-25)
 
 Tables in prose, for LawEditor's chat (approved in the artifact "Bend-UI Prose Tables", option A · Lines). Only adds: no existing component, token or law changes.
