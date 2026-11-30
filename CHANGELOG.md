@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.41 (2026-11-30)
+
+A milestone card in a purple tone, for VibiKanban's board. Only adds: no existing component or law changes.
+
+- **`--skill-soft`**: the soft ground of the purple (`color_skill_soft`, `dark_skill_soft`, undecided), as `--accent-soft` is the accent's.
+- **`.card[data-kind="milestone"]`** sits on it, under its purple line.
+
 ## 1.1.40 (2026-11-30)
 
 A milestone card stands out more, for VibiKanban's board. Only adds: no existing component, token or law changes.
