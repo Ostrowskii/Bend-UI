@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.39 (2026-11-30)
+
+A milestone's mark, for VibiKanban's board. Only adds: no existing component, token or law changes.
+
+- **`.card__milestone`** (board.css): the `diamond` icon as the first thing in a card's `.card__lead`, in the purple (`--skill`), says the card is a milestone.
+
 ## 1.1.38 (2026-11-30)
 
 Two icons, for VibiKanban's board. Only adds: no existing component, token or law changes.
