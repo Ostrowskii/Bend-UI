@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.40 (2026-11-30)
+
+A milestone card stands out more, for VibiKanban's board. Only adds: no existing component, token or law changes.
+
+- **`.card[data-kind="milestone"]`** (board.css): a line in the purple (`--skill`) along the card's top edge, `card_milestone_line` thick (BOARD.bend, 4, undecided), drawn over the card so the text doesn't move. It goes with the `.card__milestone` diamond.
+
 ## 1.1.39 (2026-11-30)
 
 A milestone's mark, for VibiKanban's board. Only adds: no existing component, token or law changes.

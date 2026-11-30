@@ -32,6 +32,8 @@ def card_shows_tag() -> Bool: True{}  # undecided
 def card_shows_who() -> Bool: True{}  # undecided
 def card_check_size() -> U32: T.icon_md()  # undecided
 def card_check_gap() -> U32: T.space_3()
+# A milestone card: how thick the purple line along its top edge is.
+def card_milestone_line() -> U32: T.space_1()  # undecided
 
 # Lane
 def lane_padding_left() -> U32: T.space_3()  # undecided
