@@ -747,6 +747,7 @@ a.row:hover .row__title { color: var(--text-2); text-decoration: underline; text
 .card__end b { font-size: var(--text-lg); font-weight: var(--weight-bold); color: var(--text); }
 .card__bar { height: 3px; background: var(--surface-2); }
 .card__bar > i { display: block; height: 100%; background: var(--accent); transition: width 1s linear; }
+.card + .meta { margin-top: var(--space-3); }
 .card__empty { margin: 0; padding: var(--space-4); color: var(--text-3); font-size: var(--text-sm); text-align: center; }
 .claim { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); align-items: start; padding: var(--space-3) var(--space-4); transition: background var(--duration) var(--ease); }
 .claim + .claim { border-top: var(--border-width) solid var(--border); }
