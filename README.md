@@ -681,6 +681,17 @@ A table goes in a `.table-block`, which scrolls a wide table inside itself. It r
 </div>
 ```
 
+### Info
+
+```html
+<span class="info info--end">
+  <button class="info__btn" type="button" aria-label="What changed"><svg class="icon"><use href="#i-info"/></svg></button>
+  <span class="info__pop" role="tooltip"><b>2 files changed</b> …</span>
+</span>
+```
+
+An (i) that tells more on hover or focus, so a line stays one line: what isn't needed to go on (the files a reply changed, what Bend checked, why something waits) goes in its pop. The pop holds several lines and links, at most `info_max` (320) wide; `.info--end` opens it toward the left, for an (i) at the end of a line.
+
 ### Toolbar
 
 ```html

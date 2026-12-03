@@ -103,7 +103,7 @@ def side_width() -> U32: 256
 
 # Window: on wide screens the app sits in a framed window; below the breakpoint it fills the screen
 def window_margin() -> U32: space_5()
-def window_max() -> U32: 1152
+def window_max() -> U32: 1440
 def breakpoint() -> U32: 720
 
 # Layers: what sits above what (z-index). Higher is on top.
@@ -124,7 +124,12 @@ def agent_lg() -> U32: 96
 def agent_xl() -> U32: 160
 
 # Chat: a conversation that flows, with the composer fixed under it
-def msg_max() -> U32: 480            # the person's message, at most this wide
+def msg_max() -> U32: 640            # the person's message, at most this wide
+# The chat's column (its turns, the composer, a question): wider than a line of text, so code, plans and
+# tables use it; the text itself stays at measure_ch.
+def chat_max() -> U32: 880
+# Info: its pop is at most this wide.
+def info_max() -> U32: 320
 def msg_gap() -> U32: space_5()      # space between messages
 def composer_max() -> U32: 160       # the composer grows with its text up to this, then scrolls
 # A long code block shows this many lines, then "Show … more lines" (codeBlock's clip)
@@ -154,9 +159,9 @@ def rise_distance() -> U32: space_2()        # undecided
 def font_sans() -> String: "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
 def font_display() -> String: font_sans()
 def font_mono() -> String: "\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
-def text_xs() -> U32: 11
-def text_sm() -> U32: 12
-def text_md() -> U32: 13
+def text_xs() -> U32: 12
+def text_sm() -> U32: 13
+def text_md() -> U32: 14
 def text_lg() -> U32: 15
 def text_xl() -> U32: 18
 def text_2xl() -> U32: 24
@@ -168,7 +173,7 @@ def border_width() -> U32: 1
 def leading_tight() -> String: "1.25"
 def leading_ui() -> String: "1.4"
 def leading_body() -> String: "1.65"
-def measure_ch() -> U32: 68
+def measure_ch() -> U32: 80
 def shadow_float() -> String: "0 4px 16px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.04)"
 # The float shadow as one shadow, for a shape (CSS drop-shadow takes one).
 def shadow_drop() -> String: "0 4px 16px rgb(0 0 0 / 0.12)"
@@ -201,13 +206,13 @@ def color_surface() -> String: "#ffffff"
 def color_surface_2() -> String: "#f4f4f2"
 def color_border() -> String: "#e6e5e1"
 def color_border_strong() -> String: "#cfcdc7"
-def color_text() -> String: "#1c1b19"
-def color_text_2() -> String: "#5f5d58"
+def color_text() -> String: "#141412"
+def color_text_2() -> String: "#46443f"
 def color_text_3() -> String: "#8f8c86"
 # Small text that is read (meta, detail, a row's lead and date, a muted outline item, a block's placeholder).
-# text-3 moved 59% toward text-2: the gentlest that gives 4.5:1 on surface, page and surface-2 (4.95, 4.74, 4.50).
+# Text that is read is dark: text 17:1, text-2 9:1, detail 6.6:1 on the surface (5.9:1 on surface-2).
 # text-3 stays for lines, borders and icons, which need 3:1.
-def color_text_detail() -> String: "#72706a"
+def color_text_detail() -> String: "#5c5a54"
 def color_accent() -> String: "#3b5bdb"
 def color_accent_fg() -> String: "#ffffff"
 def color_accent_soft() -> String: "#eef1fd"
