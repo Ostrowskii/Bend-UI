@@ -34,7 +34,7 @@ const VARS = {
   "--space-6": () => px(T.space_6()), "--space-7": () => px(T.space_7()),
   "--space-8": () => px(T.space_8()),
   "--radius-xs": () => px(T.radius_xs()), "--radius-sm": () => px(T.radius_sm()),
-  "--radius-md": () => px(T.radius_md()), "--radius-lg": () => px(T.radius_lg()),
+  "--radius-md": () => px(T.radius_md()), "--radius-lg": () => px(T.radius_lg()), "--radius-box": () => px(T.radius_box()),
   "--radius-full": () => px(T.radius_full()),
   "--control-sm": () => px(T.control_sm()), "--control-md": () => px(T.control_md()),
   "--btn-padding-x": () => px(T.btn_padding_x()), "--btn-padding-x-sm": () => px(T.btn_padding_x_sm()), "--btn-padding-x-lg": () => px(T.btn_padding_x_lg()), "--btn-padding-x-xl": () => px(T.btn_padding_x_xl()),
@@ -111,7 +111,8 @@ const LIGHT = {
   "--danger": T.color_danger(), "--danger-soft": T.color_danger_soft(),
   // In light, words in a tone are the tone itself (color_accent_text, color_danger_text), so an app's accent carries.
   "--accent-text": "var(--accent)", "--danger-text": "var(--danger)", "--skill-text": T.color_skill_text(),
-  "--shadow-float": T.shadow_float(), "--shadow-drop": T.shadow_drop(),
+  "--shadow-float": T.shadow_float(), "--shadow-drop": T.shadow_drop(), "--shadow-box": T.shadow_box(),
+  "--desk": T.color_desk(), "--frame": T.color_frame(),
   // Chart tones: 2 steps toward the surface, 3 and 4 toward the text.
   "--chart-tone-2": T.chart_tone_2() + "%", "--chart-tone-3": T.chart_tone_3() + "%", "--chart-tone-4": T.chart_tone_4() + "%",
   "--chart-2-toward": "var(--surface)",
@@ -128,7 +129,8 @@ const DARK = {
   "--success-soft": T.dark_success_soft(), "--success-text": T.dark_success_text(),
   "--warning-soft": T.dark_warning_soft(), "--warning-text": T.dark_warning_text(),
   "--danger-text": T.dark_danger_text(), "--danger-soft": T.dark_danger_soft(),
-  "--shadow-float": T.dark_shadow_float(), "--shadow-drop": T.dark_shadow_drop(),
+  "--shadow-float": T.dark_shadow_float(), "--shadow-drop": T.dark_shadow_drop(), "--shadow-box": T.dark_shadow_box(),
+  "--desk": T.dark_desk(), "--frame": T.dark_frame(),
   // Chart tones: on black all four step toward the text.
   "--chart-tone-2": T.dark_chart_tone_2() + "%", "--chart-tone-3": T.dark_chart_tone_3() + "%", "--chart-tone-4": T.dark_chart_tone_4() + "%",
   "--chart-2-toward": "var(--text)",

@@ -19,6 +19,7 @@ def radius_xs() -> U32: 2
 def radius_sm() -> U32: 4
 def radius_md() -> U32: 6
 def radius_lg() -> U32: 10
+def radius_box() -> U32: 14       # a box that sits on the ground (a card, a tab panel): rounder than the boxes inside it
 def radius_full() -> U32: 999
 
 # Controls
@@ -182,6 +183,7 @@ def leading_ui() -> String: "1.4"
 def leading_body() -> String: "1.65"
 def measure_ch() -> U32: 80
 def shadow_float() -> String: "0 4px 16px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.04)"
+def shadow_box() -> String: "0 0 0 1px rgb(0 7 22 / 0.05), 0 1px 4px rgb(0 7 22 / 0.08)"   # a box on the ground
 # The float shadow as one shadow, for a shape (CSS drop-shadow takes one).
 def shadow_drop() -> String: "0 4px 16px rgb(0 0 0 / 0.12)"
 
@@ -208,11 +210,14 @@ def creep_ms() -> U32: 1800              # pace of work in progress (see creep i
 def blur_form() -> U32: space_1()        # how soft text starts when it forms
 
 # Color (light theme)
-def color_bg() -> String: "#fafaf9"
+# Bright dividers: white boxes on a light grey ground, apart by the ground and a soft shadow, not by dark lines.
+def color_bg() -> String: "#f2f3f3"
 def color_surface() -> String: "#ffffff"
-def color_surface_2() -> String: "#f4f4f2"
-def color_border() -> String: "#e6e5e1"
-def color_border_strong() -> String: "#cfcdc7"
+def color_surface_2() -> String: "#f4f5f6"
+def color_border() -> String: "#d9dce0"
+def color_border_strong() -> String: "#c6c8cc"
+def color_desk() -> String: "#e6e8ea"      # around the window
+def color_frame() -> String: "#bfc4cb"     # the outline of a box inside a box (a table in a tab panel)
 def color_text() -> String: "#141412"
 def color_text_2() -> String: "#46443f"
 def color_text_3() -> String: "#8f8c86"
@@ -341,6 +346,9 @@ def dark_danger_soft() -> String: "#2e1d1c"     # 4.75:1
 # A shadow can't be seen on black: a deeper one, and a hairline of light around it.
 def dark_shadow_float() -> String: "0 4px 16px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06)"
 def dark_shadow_drop() -> String: "0 4px 16px rgb(0 0 0 / 0.5)"
+def dark_shadow_box() -> String: "0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 4px rgb(0 0 0 / 0.5)"
+def dark_desk() -> String: "#080808"
+def dark_frame() -> String: "#3a3936"
 # Chart: on black every tone steps from the accent toward the text, so all four stay vivid and 3:1 or more
 # (toward the surface would be darker, under 3:1). Percent of the accent: 3.08, 3.86, 4.95, 6.44:1.
 def dark_chart_tone_2() -> U32: 88
