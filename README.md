@@ -698,8 +698,11 @@ A page of claims and laws, sorted by what they need. `.ledger` holds it (as wide
 
 - `.ledger-head`: the page's title (`.ledger-head__title`) and its numbers (`.stats` > `.stat`, `<b>` the number, `<span>` the word; `.stat--warn` for what waits on the person).
 - `.zone`: a titled band (`.zone__head` > `.zone__title`, then an `.info`). A `.disclosure` inside a zone folds it.
-- `.card`: a bordered group of rows, with a `.card__head` (`<strong>` the name, `.card__end` its numbers or buttons) and an optional `.card__bar` (`<i style="width: 40%">`). `.card--alert` needs the person; `.card--forming` waits (dashed).
+- `.card`: a group of rows, a white box on the grey ground (bright dividers: `--shadow-box`, `--radius-box`, no dark line); inside a tab panel it is flat with a `--frame` outline. A `.card__head` (`<strong>` the name, `.card__end` its numbers or buttons) and an optional `.card__bar` (`<i style="width: 40%">`). `.card--alert` needs the person; `.card--forming` waits (dashed).
 - `.claim`: one sentence. A `.state` (`--ok`, `--bad`, `--warn`, `--busy`) or a checkbox, `.claim__text`, `.claim__meta`; under it `.claim__why` and `.claim__acts`. `.claim--alert` makes the sentence bold; `.claim--done` marks one just proved.
+- `.claim--line`: a row that stays one line in every state (a lot's rows: waiting, proving, its result), so nothing jumps; its actions go in `.claim__end`, at the row's end. The state's color is on its icon and word only.
+- `.tally` (`--ok`, `--bad`, `--warn`): a count with its icon, in a card's head ("2 proved").
+- `.lot-groups` > `.lot-group` (`__head` with a `<b>` and a `.meta`, then a `.card`): rows grouped by the lot they came from, newest first, more air between groups than inside one. `.is-new` flashes the group once.
 - `.group` (`.group__head` with a `.tag`): rows of one kind. `.split`: a bar in two parts (the first grey).
 
 Three text styles only: a title (`--text-page` 32, `--text-title` 22, `--weight-bold`), the body (`--text-lg`) and a label (`--text-sm`).
@@ -711,6 +714,14 @@ A few pages of one place, as tabs on a folder: `.folder-tabs` > `.folder-tabs__b
 ### Notice
 
 Something that needs the person, with an X that puts it aside: `.notice` (`--warn`, `--bad`) with a `.notice__close` > `.notice__x` and a `.notice__tip` that says, on hover or focus, where it goes (closing loses nothing). Works on a `.claim` too. `.moved` is the line left in its place for a few seconds, with Undo (`.moved__acts`). `.notice-list` stacks them.
+
+### Tip
+
+A short name for an icon button, on hover or focus: `class="tip" data-tip="Chat about this"` (keep the `aria-label` too). It opens to the left, so it stays inside the box it is in.
+
+### Settings
+
+A card of `.setting` rows: a name and a line on the left (`.setting__name`, `.setting__about`), its control on the right (a `.segmented`). `.settings__sum` under them says what the choices add up to.
 
 ### Entries
 
@@ -770,7 +781,7 @@ Row actions: wrap an item (or a section's toggle) in a `.side__row` with a `.dro
 </div>
 ```
 
-In a window that holds one project, its name heads the side bar: a `.side__title` button (in the `.side__head`, inside a `.dropdown` for its menu). The other projects sit at the bottom in `.side__others` (`.side__label`, then `.side__others-list`), always `--side-others-rows` rows tall: more scroll. `.side__ext` (an `external-link` icon at a button's end) shows on hover: the item opens in another window.
+In a window that holds one project, its name heads the side bar: a `.side__title` button (in the `.side__head`, inside a `.dropdown` for its menu). The other projects sit at the bottom in `.side__others` (`.side__label`, then `.side__others-list`), always `--side-others-rows` rows tall: more scroll. `.side__ext` (an `external-link` icon at a button's end) shows on hover: the item opens in another window. To fold them, their label is a `.side__fold` button (`aria-expanded`, a `.side__fold-n` count, a `chevron-right` last); `.side__others.is-closed` shows only it.
 
 ### Window
 

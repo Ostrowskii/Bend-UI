@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.37-fork.4 (2026-12-03)
+
+Bright dividers, lots as one table, Settings (approved in the artifact "Bright Dividers").
+
+- **Bright dividers**: the ground is a light grey (`--bg` #f2f3f3, `--desk` around the window) and a `.card` or tab panel is a white box with a soft shadow (`--shadow-box`, `--radius-box` 14) and no dark line. A card inside a tab panel is flat, with a `--frame` outline. Lines between rows stay light (`--border` #d9dce0). The open folder tab runs into its panel.
+- `.claim` loses its colored left bar: a state's color is on its icon and word only.
+- **`.claim--line`** (`.claim__end`), **`.tally`** (`--ok`, `--bad`, `--warn`), **`.lot-groups`** > **`.lot-group`** (`__head`, `.is-new`).
+- **`.tip`** (`data-tip`): a short name on hover or focus, for an icon button.
+- **`.setting`** (`__name`, `__about`), **`.settings__sum`**.
+- Side bar: **`.side__fold`** (`-n`): Other projects folds (`.side__others.is-closed`). The side bar's and the toolbar's edges are 1.25px: more than a row's line, less than a table's frame.
+
 ## 1.1.37-fork.3 (2026-12-03)
 
 One project per window, Laws in tabs, an archive (approved in the artifacts "LawEditor One Project", "LawEditor Laws Tabs", "LawEditor Archive").
