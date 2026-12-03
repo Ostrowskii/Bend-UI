@@ -704,6 +704,18 @@ A page of claims and laws, sorted by what they need. `.ledger` holds it (as wide
 
 Three text styles only: a title (`--text-page` 32, `--text-title` 22, `--weight-bold`), the body (`--text-lg`) and a label (`--text-sm`).
 
+### Folder tabs
+
+A few pages of one place, as tabs on a folder: `.folder-tabs` > `.folder-tabs__bar` (buttons with `role="tab"` and `aria-selected`) and `.folder-tabs__panel`. The open tab joins its panel. In a tab: `.folder-tabs__count` (how many), `.folder-tabs__badge` (how many need the person; hidden when empty), a `.dot--busy` (something works there).
+
+### Notice
+
+Something that needs the person, with an X that puts it aside: `.notice` (`--warn`, `--bad`) with a `.notice__close` > `.notice__x` and a `.notice__tip` that says, on hover or focus, where it goes (closing loses nothing). Works on a `.claim` too. `.moved` is the line left in its place for a few seconds, with Undo (`.moved__acts`). `.notice-list` stacks them.
+
+### Entries
+
+A list of things to find again (an archive): a `.filterbar` (a `.segmented` and a `.filterbar__search`) over a `.card` of `.entry` buttons: `.entry__icon` (`--accent` for the kind that matters most), `.entry__text`, `.entry__meta` (how it ended), `.entry__when`.
+
 ### Toolbar
 
 ```html
@@ -757,6 +769,8 @@ Row actions: wrap an item (or a section's toggle) in a `.side__row` with a `.dro
   </div>
 </div>
 ```
+
+In a window that holds one project, its name heads the side bar: a `.side__title` button (in the `.side__head`, inside a `.dropdown` for its menu). The other projects sit at the bottom in `.side__others` (`.side__label`, then `.side__others-list`), always `--side-others-rows` rows tall: more scroll. `.side__ext` (an `external-link` icon at a button's end) shows on hover: the item opens in another window.
 
 ### Window
 

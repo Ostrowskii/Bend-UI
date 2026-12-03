@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.37-fork.3 (2026-12-03)
+
+One project per window, Laws in tabs, an archive (approved in the artifacts "LawEditor One Project", "LawEditor Laws Tabs", "LawEditor Archive").
+
+- **`.folder-tabs`**: tabs on a folder (`__bar`, `__panel`, `__count`, `__badge`, `__lead`).
+- **`.notice`** (`--warn`, `--bad`, `__close`, `__x`, `__tip`), **`.notice-list`**, **`.moved`** (`__acts`).
+- **`.filterbar`**, **`.entry`** (`__icon`, `__icon--accent`, `__text`, `__meta`, `__when`).
+- Side bar: **`.side__title`**, **`.side__others`** (`-list`, always `--side-others-rows` rows tall), **`.side__ext`**. `--side-width` 272.
+- Icon: `archive`.
+
 ## 1.1.37-fork.2 (2026-12-03)
 
 The Ledger, for LawEditor's Laws page (approved in the artifact "LawEditor Laws", v5). Only adds.
