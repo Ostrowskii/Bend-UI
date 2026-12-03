@@ -53,6 +53,7 @@ const VARS = {
   "--fairy-ball-canvas-size": () => T.fairy_ball_canvas_size(), "--fairy-ball-canvas-offset": () => T.fairy_ball_canvas_offset(), "--fairy-surface": () => T.fairy_surface(),
   "--agent-sm": () => px(T.agent_sm()), "--agent-lg": () => px(T.agent_lg()), "--agent-xl": () => px(T.agent_xl()),
   "--msg-max": () => px(T.msg_max()), "--chat-max": () => px(T.chat_max()), "--info-max": () => px(T.info_max()), "--msg-gap": () => px(T.msg_gap()), "--composer-max": () => px(T.composer_max()), "--code-clip-lines": () => String(T.code_clip_lines()), "--msg-face": () => px(T.msg_face()),
+  "--side-others-rows": () => String(T.side_others_rows()),
   "--working-dot": () => px(T.working_dot()), "--plan-node": () => px(T.plan_node()), "--meter-bar": () => px(T.meter_bar()),
   "--menu-list-max": () => px(T.menu_list_max()), "--menu-wide": () => px(T.menu_wide()), "--menu-lead": () => px(T.menu_lead()),
   "--segmented-item": () => px(T.segmented_item()), "--segmented-outer-radius": () => px(T.segmented_outer_radius()), "--segmented-inner-radius": () => px(T.segmented_inner_radius()),
@@ -677,7 +678,7 @@ export const icons = [
   "arrow-down", "arrow-left", "arrow-right", "chevron-up", "chevron-left", "chevron-right", "chevrons-up-down", "arrow-up-down", "corner-down-left",
   "ellipsis", "ellipsis-vertical", "trash-2", "pencil", "copy", "external-link", "download", "upload", "refresh-cw",
   "undo-2", "redo-2", "link", "filter", "grip-vertical", "settings", "lock-open", "eye", "eye-off",
-  "info", "circle-alert", "circle-x", "star", "bell", "folder", "user", "calendar", "house",
+  "info", "archive", "circle-alert", "circle-x", "star", "bell", "folder", "user", "calendar", "house",
   "image", "tag",
 ];
 export const tokens = T;

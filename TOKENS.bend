@@ -99,7 +99,7 @@ def ring_width() -> U32: space_hairline()
 # Side bar: closed it is a rail of icon buttons; open it shows labels
 def side_padding() -> U32: space_2()
 def side_rail() -> U32: 48
-def side_width() -> U32: 256
+def side_width() -> U32: 272
 
 # Window: on wide screens the app sits in a framed window; below the breakpoint it fills the screen
 def window_margin() -> U32: space_5()
@@ -130,6 +130,8 @@ def msg_max() -> U32: 640            # the person's message, at most this wide
 def chat_max() -> U32: 880
 # Info: its pop is at most this wide.
 def info_max() -> U32: 320
+# The side bar's other projects: always this many rows tall; more scroll.
+def side_others_rows() -> U32: 5
 def msg_gap() -> U32: space_5()      # space between messages
 def composer_max() -> U32: 160       # the composer grows with its text up to this, then scrolls
 # A long code block shows this many lines, then "Show … more lines" (codeBlock's clip)

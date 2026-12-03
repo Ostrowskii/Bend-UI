@@ -743,6 +743,7 @@ a.row:hover .row__title { color: var(--text-2); text-decoration: underline; text
 .card--forming { border-style: dashed; background: transparent; }
 .card__head { display: flex; align-items: center; gap: var(--space-2) var(--space-3); flex-wrap: wrap; padding: var(--space-2) var(--space-4); border-bottom: var(--border-width) solid var(--border); font-size: var(--text-sm); color: var(--text-detail); }
 .card__head strong { font-weight: var(--weight-bold); color: var(--text); }
+.card__head--bare { border: 0; padding: 0 var(--space-1); }
 .card__end { margin-left: auto; display: flex; gap: var(--space-2) var(--space-4); align-items: center; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
 .card__end b { font-size: var(--text-lg); font-weight: var(--weight-bold); color: var(--text); }
 .card__bar { height: 3px; background: var(--surface-2); }
@@ -781,6 +782,72 @@ a.row:hover .row__title { color: var(--text-2); text-decoration: underline; text
   .card__end { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .card__bar > i, .claim { transition: none; } }
+
+/* ---------- Folder tabs: a few pages of one place, as tabs on a folder ----------
+   <div class="folder-tabs"><div class="folder-tabs__bar" role="tablist">
+     <button role="tab" aria-selected="true">Now<span class="folder-tabs__badge">2</span></button>
+     <button role="tab" aria-selected="false">Proved<span class="folder-tabs__count">12</span></button></div>
+   <div class="folder-tabs__panel">…</div></div>
+   The tab that is open joins its panel (one ground, no line between). __count: how many are in it; __badge: how
+   many need the person (warning; hidden at 0). A .dot in a tab: something is working there. */
+.ledger:has(> .folder-tabs) { gap: var(--space-5); }
+.ledger-head:has(+ .folder-tabs, + .filterbar) { border-bottom: 0; padding-bottom: 0; }
+.folder-tabs__bar { display: flex; gap: var(--space-1); padding-left: var(--space-2); overflow-x: auto; scrollbar-width: none; }
+.folder-tabs__bar > [role=tab] { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); flex: none; height: var(--control-lg); padding: 0 var(--space-4); margin-bottom: calc(-1 * var(--border-width)); border: var(--border-width) solid transparent; border-bottom: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: transparent; font: inherit; font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--text-2); cursor: pointer; }
+.folder-tabs__bar > [role=tab]:hover:not([aria-selected="true"]) { background: var(--surface-2); color: var(--text); }
+.folder-tabs__bar > [role=tab][aria-selected="true"] { z-index: 1; background: var(--surface); border-color: var(--border); color: var(--text); font-weight: var(--weight-bold); }
+.folder-tabs__bar > [role=tab]:focus-visible { outline: none; box-shadow: inset 0 0 0 var(--focus-halo) var(--accent-soft); }
+.folder-tabs__count { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--text-detail); font-variant-numeric: tabular-nums; display: inline-block; }
+.folder-tabs__badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-full); background: var(--warning); color: var(--surface); font-size: var(--text-xs); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
+.folder-tabs__badge:empty { display: none; }
+.folder-tabs__panel { position: relative; background: var(--surface); border: var(--border-width) solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+.folder-tabs__lead { margin: 0 0 var(--space-2); }
+@media (max-width: 640px) { .folder-tabs__bar > [role=tab] { padding: 0 var(--space-3); font-size: var(--text-md); } .folder-tabs__panel { padding: var(--space-3); } }
+
+/* ---------- Notice: something that needs the person, with an X to put it aside ----------
+   <div class="notice notice--warn">…<span class="notice__close"><button class="notice__x" aria-label="Decide later">(x)</button>
+     <span class="notice__tip" role="tooltip">Decide later · it stays in <b>To decide</b></span></span></div>
+   --warn (hard), --bad (false, a conflict). On a .claim it keeps the row's grid. The X says, on hover or focus,
+   where the notice goes: closing it loses nothing. .moved: the line left in its place, with Undo. */
+.notice { position: relative; border: var(--border-width) solid; border-radius: var(--radius-lg); padding-right: calc(var(--control-md) + var(--space-3)); }
+.notice + .notice { margin-top: var(--space-2); border-top-width: var(--border-width); }
+.claim.notice + .claim.notice { border-top-width: var(--border-width); border-top-style: solid; }
+.notice.claim { box-shadow: none; }
+.notice.notice--warn { background: var(--warning-soft); border-color: color-mix(in srgb, var(--warning) 50%, transparent); }
+.notice.notice--bad { background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+.notice__close { position: absolute; top: var(--space-2); right: var(--space-2); }
+.notice__x { display: grid; place-items: center; width: var(--control-md); height: var(--control-md); padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
+.notice__x .icon { width: var(--icon-md); height: var(--icon-md); }
+.notice__x:hover, .notice__x:focus-visible { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); outline: none; }
+.notice__tip { position: absolute; top: calc(100% + var(--space-1)); right: 0; z-index: var(--layer-menu); width: max-content; max-width: var(--info-max); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--text); color: var(--surface); font-size: var(--text-sm); line-height: var(--leading-ui); box-shadow: var(--shadow-drop); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--duration) var(--ease), visibility var(--duration); }
+.notice__tip b { font-weight: var(--weight-bold); }
+.notice__close:hover > .notice__tip, .notice__x:focus-visible + .notice__tip { opacity: 1; visibility: visible; }
+.notice-list { display: flex; flex-direction: column; gap: var(--space-2); }
+.notice-list:empty { display: none; }
+.moved { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-2) var(--space-4); border: var(--border-width) dashed var(--border-strong); border-radius: var(--radius-lg); font-size: var(--text-sm); color: var(--text-2); transition: opacity var(--duration-enter) var(--ease); }
+.moved q { color: var(--text); }
+.moved b { color: var(--text); font-weight: var(--weight-bold); }
+.moved__acts { margin-left: auto; display: flex; gap: var(--space-2); }
+@media (prefers-reduced-motion: reduce) { .moved, .notice__tip { transition: none; } }
+
+/* ---------- Entries: a list of things to find again (an archive) ----------
+   <div class="filterbar"><div class="segmented">…</div><input class="input filterbar__search" type="search"></div>
+   <div class="card"><button class="entry"><svg class="icon entry__icon entry__icon--accent">…</svg>
+     <span class="entry__text">…</span><span class="entry__meta">how it ended</span><span class="entry__when">today</span></button></div>
+   The icon tells the kind apart (--accent for the one that matters most); the row opens it. */
+.filterbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.filterbar .segmented button { display: inline-flex; align-items: center; gap: var(--space-1); }
+.filterbar__search { flex: 1; min-width: 200px; max-width: 360px; margin-left: auto; }
+.entry { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px var(--space-3); align-items: center; width: 100%; padding: var(--space-3) var(--space-4); border: 0; background: transparent; font: inherit; text-align: left; color: var(--text); cursor: pointer; }
+.entry + .entry { border-top: var(--border-width) solid var(--border); }
+.entry:hover { background: var(--surface-2); }
+.entry:focus-visible { outline: none; box-shadow: inset 0 0 0 var(--focus-halo) var(--accent-soft); }
+.entry[hidden] { display: none; }
+.entry__icon { grid-row: 1 / 3; width: var(--icon-md); height: var(--icon-md); color: var(--text-3); }
+.entry__icon--accent { color: var(--accent-text); }
+.entry__text { font-size: var(--text-lg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entry__meta { grid-column: 2; font-size: var(--text-sm); color: var(--text-detail); }
+.entry__when { grid-row: 1 / 3; grid-column: 3; font-size: var(--text-sm); color: var(--text-detail); white-space: nowrap; }
 
 /* ---------- Block: one line of a document ----------
    [slot][text], with an optional output under the text. The slot holds a .dot. */
@@ -1472,6 +1539,23 @@ html:not([data-narrow]) .window:not(.is-full) {
 .side .btn { justify-content: flex-start; width: 100%; padding: 0 var(--space-2); white-space: nowrap; flex: none; }
 .side .btn--icon { width: var(--control-md); padding: 0; justify-content: center; }
 .side__head { display: flex; align-items: center; gap: var(--space-1); margin-bottom: var(--space-2); }
+/* The side bar of a window that holds one project: its name on top (.side__title, a button that opens its
+   menu), and the other projects at the bottom (.side__others), always --side-others-rows rows tall: more scroll.
+   An item there opens elsewhere (another window): .side__ext shows on hover. */
+.side__title { display: flex; align-items: center; gap: var(--space-1); flex: 1; min-width: 0; height: var(--control-lg); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-md); background: transparent; font: inherit; font-size: var(--text-title); font-weight: var(--weight-bold); letter-spacing: -0.01em; line-height: 1; color: var(--text); cursor: pointer; text-align: left; }
+.side__title > .side__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side__title > .icon { flex: none; color: var(--text-3); }
+.side__title:hover, .side__title[aria-expanded="true"] { background: var(--surface-2); }
+.side:not(.is-open) .side__title { display: none; }
+.side__head .dropdown:has(> .side__title) { flex: 1; min-width: 0; display: flex; }
+.side__head:has(.side__title) + .btn { margin-top: var(--space-3); }
+.side__others { flex: none; display: flex; flex-direction: column; padding-top: var(--space-2); border-top: var(--border-width) solid var(--border); }
+.side__others-list { height: calc(var(--side-others-rows) * (var(--control-md) + var(--space-hairline))); overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: var(--space-hairline); }
+.side__others .btn { color: var(--text-2); }
+.side__ext { margin-left: auto; color: var(--text-3); opacity: 0; transition: opacity var(--duration) var(--ease); }
+.side .btn:hover > .side__ext, .side .btn:focus-visible > .side__ext { opacity: 1; }
+.side:not(.is-open) .side__others-list { height: auto; }
+.side:not(.is-open) .side__others .side__label { display: none; }
 .side__label { margin: 0; padding: var(--space-3) var(--space-2) var(--space-1); font: inherit; font-size: var(--role-detail); line-height: var(--leading-ui); color: var(--text-2); white-space: nowrap; }   /* text-2: 6.58:1 (AA) */
 .side__text { transition: opacity var(--duration); }
 /* A long name (a conversation's title) ends in "…" instead of being cut at the bar's edge. */
