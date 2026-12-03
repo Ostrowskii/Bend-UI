@@ -52,7 +52,7 @@ const VARS = {
   "--fairy-canvas-size": () => T.fairy_canvas_size(), "--fairy-canvas-offset": () => T.fairy_canvas_offset(), "--fairy-start-above": () => T.fairy_start_above(), "--fairy-start-below": () => T.fairy_start_below(),
   "--fairy-ball-canvas-size": () => T.fairy_ball_canvas_size(), "--fairy-ball-canvas-offset": () => T.fairy_ball_canvas_offset(), "--fairy-surface": () => T.fairy_surface(),
   "--agent-sm": () => px(T.agent_sm()), "--agent-lg": () => px(T.agent_lg()), "--agent-xl": () => px(T.agent_xl()),
-  "--msg-max": () => px(T.msg_max()), "--msg-gap": () => px(T.msg_gap()), "--composer-max": () => px(T.composer_max()), "--code-clip-lines": () => String(T.code_clip_lines()), "--msg-face": () => px(T.msg_face()),
+  "--msg-max": () => px(T.msg_max()), "--chat-max": () => px(T.chat_max()), "--info-max": () => px(T.info_max()), "--msg-gap": () => px(T.msg_gap()), "--composer-max": () => px(T.composer_max()), "--code-clip-lines": () => String(T.code_clip_lines()), "--msg-face": () => px(T.msg_face()),
   "--working-dot": () => px(T.working_dot()), "--plan-node": () => px(T.plan_node()), "--meter-bar": () => px(T.meter_bar()),
   "--menu-list-max": () => px(T.menu_list_max()), "--menu-wide": () => px(T.menu_wide()), "--menu-lead": () => px(T.menu_lead()),
   "--segmented-item": () => px(T.segmented_item()), "--segmented-outer-radius": () => px(T.segmented_outer_radius()), "--segmented-inner-radius": () => px(T.segmented_inner_radius()),

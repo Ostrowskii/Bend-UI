@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.37-fork.1 (2026-12-03)
+
+Readable type and a wider chat, for LawEditor (approved in the artifacts "LawEditor clean look", look Mix, and "LawEditor clear type"). On the fork, from 1.1.37.
+
+- **Text that is read is darker**: `--text` #141412, `--text-2` #46443f, `--text-detail` #5c5a54 (17:1, 9:1 and 6.6:1 on the surface). Grounds and lines stay as they were.
+- **Type one step bigger**: `--text-xs` 12, `--text-sm` 13, `--text-md` 14. Three styles carry a screen: a bold title, body text, a small label.
+- **A wider chat**: `--chat-max` (880) holds the chat's column, the composer and a question; text itself stays at `--measure`, now 80ch. The person's message is up to 640 wide, the window up to 1440.
+- **`.info`**: an (i) that tells more on hover or focus, so a line stays one line (`.info__btn`, `.info__pop`, `.info--end`, `.info__note`, `--info-max`). An empty pop hides its (i).
+
 ## 1.1.37 (2026-11-25)
 
 Tables in prose, for LawEditor's chat (approved in the artifact "Bend-UI Prose Tables", option A · Lines). Only adds: no existing component, token or law changes.
