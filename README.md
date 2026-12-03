@@ -692,6 +692,18 @@ A table goes in a `.table-block`, which scrolls a wide table inside itself. It r
 
 An (i) that tells more on hover or focus, so a line stays one line: what isn't needed to go on (the files a reply changed, what Bend checked, why something waits) goes in its pop. The pop holds several lines and links, at most `info_max` (320) wide; `.info--end` opens it toward the left, for an (i) at the end of a line.
 
+### Ledger
+
+A page of claims and laws, sorted by what they need. `.ledger` holds it (as wide as the chat, `--chat-max`).
+
+- `.ledger-head`: the page's title (`.ledger-head__title`) and its numbers (`.stats` > `.stat`, `<b>` the number, `<span>` the word; `.stat--warn` for what waits on the person).
+- `.zone`: a titled band (`.zone__head` > `.zone__title`, then an `.info`). A `.disclosure` inside a zone folds it.
+- `.card`: a bordered group of rows, with a `.card__head` (`<strong>` the name, `.card__end` its numbers or buttons) and an optional `.card__bar` (`<i style="width: 40%">`). `.card--alert` needs the person; `.card--forming` waits (dashed).
+- `.claim`: one sentence. A `.state` (`--ok`, `--bad`, `--warn`, `--busy`) or a checkbox, `.claim__text`, `.claim__meta`; under it `.claim__why` and `.claim__acts`. `.claim--alert` makes the sentence bold; `.claim--done` marks one just proved.
+- `.group` (`.group__head` with a `.tag`): rows of one kind. `.split`: a bar in two parts (the first grey).
+
+Three text styles only: a title (`--text-page` 32, `--text-title` 22, `--weight-bold`), the body (`--text-lg`) and a label (`--text-sm`).
+
 ### Toolbar
 
 ```html
