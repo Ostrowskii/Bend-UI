@@ -166,9 +166,14 @@ def text_lg() -> U32: 15
 def text_xl() -> U32: 18
 def text_2xl() -> U32: 24
 def text_display() -> U32: 56
+# The Laws page's three text styles: a title (zone 22, page 32), the body (text_lg) and a label (text_sm).
+def text_title() -> U32: 22
+def text_page() -> U32: 32
+def text_number() -> U32: 28
 def weight_regular() -> U32: 400
 def weight_medium() -> U32: 500
 def weight_semibold() -> U32: 600
+def weight_bold() -> U32: 700
 def border_width() -> U32: 1
 def leading_tight() -> String: "1.25"
 def leading_ui() -> String: "1.4"

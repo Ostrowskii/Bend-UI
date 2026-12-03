@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.37-fork.2 (2026-12-03)
+
+The Ledger, for LawEditor's Laws page (approved in the artifact "LawEditor Laws", v5). Only adds.
+
+- **`.ledger`**, **`.ledger-head`**, **`.stats`** / **`.stat`**, **`.zone`**, **`.card`** (`--alert`, `--forming`, `__head`, `__end`, `__bar`, `__empty`), **`.claim`** (`--alert`, `--done`, `__text`, `__meta`, `__why`, `__acts`, `__law`), **`.state`** (`--ok`, `--bad`, `--warn`, `--busy`), **`.group`**, **`.split`**.
+- Tokens: `--text-title` 22, `--text-page` 32, `--text-number` 28, `--weight-bold` 700.
+
 ## 1.1.37-fork.1 (2026-12-03)
 
 Readable type and a wider chat, for LawEditor (approved in the artifacts "LawEditor clean look", look Mix, and "LawEditor clear type"). On the fork, from 1.1.37.
