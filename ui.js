@@ -110,7 +110,7 @@ const LIGHT = {
   "--warning": T.color_warning(), "--warning-soft": T.color_warning_soft(), "--warning-text": T.color_warning_text(),
   "--danger": T.color_danger(), "--danger-soft": T.color_danger_soft(),
   // In light, words in a tone are the tone itself (color_accent_text, color_danger_text), so an app's accent carries.
-  "--accent-text": "var(--accent)", "--danger-text": "var(--danger)", "--skill-text": T.color_skill_text(),
+  "--accent-text": "var(--accent)", "--danger-text": "var(--danger)", "--skill-text": T.color_skill_text(), "--agent-soft": T.color_agent_soft(),
   "--shadow-float": T.shadow_float(), "--shadow-drop": T.shadow_drop(), "--shadow-box": T.shadow_box(),
   "--desk": T.color_desk(), "--frame": T.color_frame(),
   // Chart tones: 2 steps toward the surface, 3 and 4 toward the text.
@@ -125,7 +125,7 @@ const DARK = {
   "--bg": T.dark_bg(), "--surface": T.dark_surface(), "--surface-2": T.dark_surface_2(),
   "--border": T.dark_border(), "--border-strong": T.dark_border_strong(),
   "--text": T.dark_text(), "--text-2": T.dark_text_2(), "--text-3": T.dark_text_3(), "--text-detail": T.dark_text_detail(),
-  "--accent-text": T.dark_accent_text(), "--accent-soft": T.dark_accent_soft(), "--skill-text": T.dark_skill_text(),
+  "--accent-text": T.dark_accent_text(), "--accent-soft": T.dark_accent_soft(), "--skill-text": T.dark_skill_text(), "--agent-soft": T.dark_agent_soft(),
   "--success-soft": T.dark_success_soft(), "--success-text": T.dark_success_text(),
   "--warning-soft": T.dark_warning_soft(), "--warning-text": T.dark_warning_text(),
   "--danger-text": T.dark_danger_text(), "--danger-soft": T.dark_danger_soft(),

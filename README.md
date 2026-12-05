@@ -366,7 +366,7 @@ mountDiagram(el, {
 });
 ```
 
-A node's `tone` is `accent`, `success`, `warning`, `danger`, or none (neutral); `tag` is a short word on it. Two looks: a colored border (default), or add `diagram--soft` to `el` for a soft fill with the tone in the text. Arrows with the same ends become one line, their labels joined.
+A node's `tone` is `accent`, `success`, `warning`, `danger`, `agent` (purple: who does a part of the work, as in a flow of agents), or none (neutral); `tag` is a short word on it. Two looks: a colored border (default), or add `diagram--soft` to `el` for a soft fill with the tone in the text. Arrows with the same ends become one line, their labels joined.
 
 Order: on each row a node sits under the nodes it comes from (the average place of its parents, row by row from the top; ties keep your order), so a parent's children stay together and arrows cross less (`DIAGRAM.bend`: `order`). An arrow's words sit at the middle of its line, or slide along it to the first place that covers no node and no other words (`label_tries`, `covers`).
 

@@ -447,6 +447,7 @@ textarea.input { display: block; width: 100%; height: auto; min-height: var(--te
 .tag--success { background: var(--success-soft); color: var(--success-text); }
 .tag--warning { background: var(--warning-soft); color: var(--warning-text); }
 .tag--danger { background: var(--danger-soft); color: var(--danger-text); }
+.tag--agent { background: var(--agent-soft); color: var(--skill-text); }
 .tag--mono { font-family: var(--font-mono); }
 
 .kbd {
@@ -1003,6 +1004,7 @@ html:has(.page-center), html:has(.page-center) :is(body, .page) { height: 100%; 
 .diagram__node--success { background: var(--success-soft); border-color: var(--success); }
 .diagram__node--warning { background: var(--warning-soft); border-color: var(--warning); }
 .diagram__node--danger { background: var(--danger-soft); border-color: var(--danger); }
+.diagram__node--agent { background: var(--agent-soft); border-color: var(--skill); }
 /* .diagram--soft: the same nodes as a tag draws them, a soft fill and the tone in the text, no visible border
    (the border stays, clear, so a node is the same size in both looks). */
 .diagram--soft .diagram__node { border-color: transparent; background: var(--surface-2); }
@@ -1010,6 +1012,7 @@ html:has(.page-center), html:has(.page-center) :is(body, .page) { height: 100%; 
 .diagram--soft .diagram__node--success { background: var(--success-soft); color: var(--success-text); }
 .diagram--soft .diagram__node--warning { background: var(--warning-soft); color: var(--warning-text); }
 .diagram--soft .diagram__node--danger { background: var(--danger-soft); color: var(--danger-text); }
+.diagram--soft .diagram__node--agent { background: var(--agent-soft); color: var(--skill-text); }
 /* A label's \n starts a new line. */
 .diagram__text { white-space: pre-line; }
 /* Shapes (node.shape, Mermaid's names): the node keeps its box for layout, focus and clicks; the outline is
@@ -1029,10 +1032,12 @@ html:has(.page-center), html:has(.page-center) :is(body, .page) { height: 100%; 
 .diagram__node--success .diagram__body, .diagram--soft .diagram__node--success .diagram__body { fill: var(--success-soft); stroke: var(--success); }
 .diagram__node--warning .diagram__body, .diagram--soft .diagram__node--warning .diagram__body { fill: var(--warning-soft); stroke: var(--warning); }
 .diagram__node--danger .diagram__body, .diagram--soft .diagram__node--danger .diagram__body { fill: var(--danger-soft); stroke: var(--danger); }
+.diagram__node--agent .diagram__body, .diagram--soft .diagram__node--agent .diagram__body { fill: var(--agent-soft); stroke: var(--skill); }
 .diagram__node--accent .diagram__lines { stroke: var(--accent); }
 .diagram__node--success .diagram__lines { stroke: var(--success); }
 .diagram__node--warning .diagram__lines { stroke: var(--warning); }
 .diagram__node--danger .diagram__lines { stroke: var(--danger); }
+.diagram__node--agent .diagram__lines { stroke: var(--skill); }
 .diagram__node--shaped.is-target .diagram__body, .diagram__node--shaped.is-editing .diagram__body { stroke: var(--accent); }
 .diagram__node--shaped.is-editing { box-shadow: none; }
 /* The focus ring follows the shape: the outline grown by the focus offset, in the accent. */

@@ -34,7 +34,7 @@
 // d.focusAfterDraw(label) puts the focus back on a node after the app draws again. In free layout,
 // Shift + an arrow moves the focused node. Dragging always has a menu or keyboard alternative in the app.
 //
-// tone is "" (neutral), "accent", "success", "warning" or "danger". The node shows it as a colored border;
+// tone is "" (neutral), "accent", "success", "warning", "danger" or "agent" (purple: who does a part of the work). The node shows it as a colored border;
 // put .diagram--soft on el for the other look: a soft fill with the tone in the text.
 //
 // shape (optional) is one of Mermaid's 14 flowchart shapes, by Mermaid's name: rect (Process), rounded (Event),
