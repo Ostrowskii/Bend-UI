@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.37-fork.5 (2026-12-05)
+
+An agent's purple, for LawEditor's flows (approved in the artifact "Prompt social media + LawEditor Prompts page", Write a flow). Only adds.
+
+- Diagram: a node's tone may be **`agent`** (`.diagram__node--agent`): the skill's purple border on a soft purple (`--agent-soft`), in both looks and on every shape.
+- **`.tag--agent`**. Tokens: `color_agent_soft`, `dark_agent_soft`.
+
 ## 1.1.37-fork.4 (2026-12-03)
 
 Bright dividers, lots as one table, Settings (approved in the artifact "Bright Dividers").

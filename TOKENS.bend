@@ -373,6 +373,10 @@ def dark_syntax_removed() -> String: dark_danger_text()
 def color_skill() -> String: "#7c4dff"
 def color_skill_text() -> String: "#6a3cf0"
 def dark_skill_text() -> String: "#a98bff"
+# An agent (a diagram node that does a part of the work): the skill's purple, with a soft fill of its own.
+# The border is the purple itself (4.7:1 on white, 3:1 and more on dark); words in it read --skill-text.
+def color_agent_soft() -> String: "#f1ecfe"
+def dark_agent_soft() -> String: "#251f38"
 def skill_ring_ms() -> U32: 800        # the ring goes round the agent once
 def skill_burst_ms() -> U32: 380       # then it bursts
 def skill_burst_scale() -> U32: 145    # how far it opens as it bursts, in percent of its size
